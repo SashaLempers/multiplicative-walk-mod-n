@@ -50,7 +50,7 @@ The scientific JSON certificates exclude wall-clock time, absolute paths, tempor
 
 ## Historical manuscript
 
-The historical PDF and selected renderings are published with release `v0.1.0-source-audit`. The branch contains only a pointer under `historical_render/`.
+The historical PDF and selected renderings are published with release `v0.1.1-source-audit`. The branch contains only a pointer under `historical_render/`.
 
 ## License and citation
 

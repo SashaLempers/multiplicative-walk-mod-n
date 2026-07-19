@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Lempers
     given-names: Sasha
-version: 0.1.0-source-audit
+version: 0.1.1-source-audit
 date-released: 2026-07-19
 repository-code: "https://github.com/SashaLempers/multiplicative-walk-mod-n"
 license: MIT

@@ -1,6 +1,12 @@
 
 # Changelog
 
+## v0.1.1-source-audit — 2026-07-19
+
+- corrected the stale `certificate_sha256` value in the release-only runtime telemetry;
+- regenerated the release asset checksum manifest and JSON/CSV indexes;
+- left the canonical scientific certificate and the documented TeX source gap unchanged.
+
 ## v0.1.0-source-audit — 2026-07-19
 
 - separated the project from Reverse-Hessian;

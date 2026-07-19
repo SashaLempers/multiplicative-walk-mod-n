@@ -18,12 +18,12 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "44e88452976828ccaff091417c7a0cd9910582574ae19adfb27813f7593d46e7",
-      "size_bytes": 552
+      "sha256": "0e4879fdf75bcc5dbbfc72f194ff6802e49eb9ff3fdfa93002a8b753d2560f1e",
+      "size_bytes": 841
     },
     {
       "path": "CITATION.cff",
-      "sha256": "e625c11032bfdfcfcf90ab80d6a839f3d20c093ebb3e4a861fffb4700d939ce0",
+      "sha256": "b96aea63bbe6c7b5251f4746b4e3d22212ea8ff30de70ba67e4c5a41604d57df",
       "size_bytes": 494
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "41ecab019225480bb75522dbfe599e2b46ba6e2aada7a3633b644ca0f653746c",
+      "sha256": "8c41ce14addc971b5750a818c7fdf2cc196fdd9a5e49f3952a5dbd370ddd178e",
       "size_bytes": 2889
     },
     {
@@ -268,7 +268,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "f690335a8c2c48a81eeef880701a57b5f4a4096a03386a4647ad44786cd0753d",
+      "sha256": "edc4518b1fe3bc1f3724bc1183acdea3eb0345e7f2c971ff93033c4646eb2331",
       "size_bytes": 251
     },
     {
@@ -298,8 +298,8 @@
     },
     {
       "path": "scripts/build_manifest.py",
-      "sha256": "3cb113e0ceb7564ab2352aa08035cee481f8b54c9120da7316102a053e337b72",
-      "size_bytes": 1586
+      "sha256": "7b22b66ea146c756802c8d7f524ded9c4731cd8c61510a4ee8cf7dc9e47e6b62",
+      "size_bytes": 2281
     },
     {
       "path": "scripts/verify_claims.py",
@@ -407,6 +407,6 @@
       "size_bytes": 590
     }
   ],
-  "payload_bytes": 319817,
+  "payload_bytes": 320801,
   "schema": "prime.manifest.v0.1"
 }
