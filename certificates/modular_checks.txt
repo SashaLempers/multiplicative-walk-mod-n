@@ -1,0 +1,11 @@
+CERTIFICATION MODULAIRE
+=======================
+
+Modules de certification: q = 101, 103, 107.
+Entiers testés: n = 30, 36, 48, 60.
+Propriétés testées dans chaque cas:
+  1. rang(K_n mod q) = tau(n);
+  2. Tr(K_n^k) = sum_{d|n} (d phi(n/d))^k mod q pour k=1,2,3,4.
+
+Résultat: 12/12 couples (n,q) satisfont les deux propriétés.
+Statut: [CERTIFIÉ MODULAIREMENT]. Cette certification complète les calculs entiers mais ne remplace pas la preuve symbolique.

@@ -1,0 +1,78 @@
+SECOND CAMPAIGN — EXACT COMPUTATION RECORD
+==========================================
+
+Date: 2026-07-16 (Europe/Paris)
+Primary kernel: Wolfram Language 15.0.0 for Linux x86 (64-bit), May 6, 2026.
+Secondary environments: Python 3.13.5, SymPy 1.14.0, C++17, GMP mpq_class.
+Decision arithmetic: exact integers, rationals, matrices and polynomials only.
+
+WOLFRAM LANGUAGE CHECKS
+-----------------------
+
+[CALCUL EXACT] Complete predicted Jordan blocks of the compressed divisor matrix B_n:
+  every n = 2,...,500 -> True.
+
+[CALCUL EXACT] Predicted minimal polynomial annihilates the full n x n matrix K_n:
+  every n = 2,...,40 -> True.
+
+[CALCUL EXACT] Zero is semisimple with nullity n-tau(n):
+  every n = 2,...,40 -> True.
+
+[CALCUL EXACT] Closed finite expectation formula equals McNew's exact recurrence:
+  every n = 2,...,500 -> True.
+
+[CALCUL EXACT] Closed absorption distribution equals direct matrix evolution:
+  every n = 2,...,40 and t = 1,...,10 -> True.
+  time t=0 for every n = 2,...,500 -> True.
+
+[CALCUL EXACT] Prime-power probability mass equals the shifted negative-binomial formula:
+  first 20 primes, exponents 1,...,6, times 1,...,20 -> True (2400 identities).
+
+[CALCUL EXACT] Reduced denominator of the tail generating function matches the theorem:
+  every n = 2,...,100 -> True.
+
+[CALCUL EXACT] Formula and non-integrality for a(p^alpha q):
+  ordered distinct pairs among the first 30 primes, alpha=1,...,8
+  6960 cases -> True.
+
+[CALCUL EXACT] Finite formula and controlled-denominator congruence for a(p^alpha q^beta):
+  ordered distinct pairs among the first 12 primes, alpha,beta=1,...,5
+  3300 cases -> True.
+
+[CALCUL EXACT] Closed formula and non-integrality for a(p^2 q^beta), p<q:
+  pairs among the first 80 primes, beta=1,...,12
+  37,920 cases -> True.
+
+Selected exact values:
+  a(6)   = 7/2
+  a(12)  = 33/8
+  a(36)  = 45/8
+  a(72)  = 391/64
+  a(360) = 9510202813/1239682752
+
+Selected p^2 q^beta values:
+  a(2^2 3^2)   = 45/8
+  a(2^2 7^5)   = 253983/8192
+  a(3^2 5^3)   = 32401/2401
+  a(5^2 11^4)  = 50063/1215
+  a(11^2 13^7) = 6680278959945/78310985281
+
+INDEPENDENT PYTHON / SYMPY / GMP CHECKS
+----------------------------------------
+
+[CALCUL EXACT] Compressed Jordan formula: n=2,...,120 -> True.
+[CALCUL EXACT] Direct absorption distribution: n=2,...,30, t=1,...,8 -> True.
+[CALCUL EXACT] Closed expectation vs recurrence: n=2,...,500 -> True.
+[CALCUL EXACT] Shifted negative-binomial formula -> True.
+[CALCUL EXACT] a(p^alpha q) formula: 6960 cases -> True.
+[CALCUL EXACT] General two-prime finite formula and congruence: 3300 cases -> True.
+[CALCUL EXACT] p^2 q^beta formula and non-integrality: 37,920 cases -> True.
+
+[CALCUL EXACT] Integrality search with C++17/GMP, all n=2,...,1,000,000:
+  integer expectations: 78,734
+  prime powers:         78,734
+  non-prime-power integer expectations: none found.
+  exact scanner elapsed time in the packaging container: about 3.2 seconds
+  (timing is not a complexity benchmark).
+
+The finite checks do not prove universal statements. Universal claims are supported by the proofs in theory/*.tex.

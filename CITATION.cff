@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the exact corrective release and the specific result used."
+title: "Multiplicative Walk Modulo n: Source-Audit Release"
+type: software
+authors:
+  - family-names: Lempers
+    given-names: Sasha
+version: 0.1.0-source-audit
+date-released: 2026-07-19
+repository-code: "https://github.com/SashaLempers/multiplicative-walk-mod-n"
+license: MIT
+keywords:
+  - finite Markov chains
+  - modular arithmetic
+  - Jordan form
+  - absorption time
+  - exact computation

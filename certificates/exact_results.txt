@@ -1,0 +1,34 @@
+EXACT COMPUTATION RECORD
+========================
+
+Primary kernel: Wolfram Language 15.0.0 for Linux x86 (64-bit), May 6, 2026.
+Execution mode: stateless Wolfram Language evaluator / Wolfram Cloud kernel.
+Arithmetic: exact integers and exact polynomial determinants only.
+
+[CALCUL EXACT] K_n rank: MatrixRank[K[n]] == DivisorSigma[0,n] for every n=2,...,80. Result: True.
+Indicative kernel time: 13.119377 seconds.
+
+[CALCUL EXACT] K_n characteristic polynomial:
+Det[x IdentityMatrix[n]-K[n]] == x^(n-tau(n)) Product[x-d EulerPhi[n/d],{d,Divisors[n]}]
+for every n=2,...,30. Result: True.
+Indicative kernel time: 0.373901 seconds.
+
+[CALCUL EXACT] K_n Smith invariants equal the explicit prediction for every n=2,...,24. Result: True.
+Observed examples:
+ n=12 -> 1,1,2,6,12,12
+ n=24 -> 1,1,2,2,12,12,24,24
+
+[CALCUL EXACT] Unitary Cayley rank == radical(n) for every n=2,...,100. Result: True.
+[CALCUL EXACT] gcd of middle binomial coefficients follows the prime-power formula for n=2,...,180. Result: True.
+[CALCUL EXACT] number of idempotents == 2^omega(n) for n=2,...,300. Result: True.
+
+[CALCUL EXACT] Carmichael numbers <=100000:
+561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341, 41041, 46657, 52633, 62745, 63973, 75361.
+
+[CALCUL EXACT] First composite passing scalar Frobenius samples j=1,...,m, search n<=200000:
+ m=1 -> 341
+ m=2,3,4,5,6,7,8 -> 561.
+
+[CERTIFIÉ MODULAIREMENT] For n in {30,36,48,60} and q in {101,103,107}, rank modulo q and trace moments k=1,...,4 agree with the theorem in all 12 cases.
+
+The proof in theory/proofs.tex is independent of these finite checks.

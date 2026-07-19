@@ -1,0 +1,17 @@
+n,factorization,all_residue_fermat,frob_samples_1_to_8,family
+561,3 * 11 * 17,True,True,Carmichael
+1105,5 * 13 * 17,True,True,Carmichael
+1729,7 * 13 * 19,True,True,Carmichael
+2465,5 * 17 * 29,True,True,Carmichael
+2821,7 * 13 * 31,True,True,Carmichael
+6601,7 * 23 * 41,True,True,Carmichael
+8911,7 * 19 * 67,True,True,Carmichael
+10585,5 * 29 * 73,True,True,Carmichael
+15841,7 * 31 * 73,True,True,Carmichael
+29341,13 * 37 * 61,True,True,Carmichael
+41041,7 * 11 * 13 * 41,True,True,Carmichael
+46657,13 * 37 * 97,True,True,Carmichael
+52633,7 * 73 * 103,True,True,Carmichael
+62745,3 * 5 * 47 * 89,True,True,Carmichael
+63973,7 * 13 * 19 * 37,True,True,Carmichael
+75361,11 * 13 * 17 * 31,True,True,Carmichael

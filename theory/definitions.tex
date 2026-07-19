@@ -1,0 +1,34 @@
+\section{Définitions formelles}\label{sec:def}
+
+\begin{definition}[Construction non circulaire]
+Une construction $A(n)$ est dite \emph{non circulaire au niveau définitionnel} si son expression initiale n'utilise ni l'indicatrice des nombres premiers, ni un test de primalité, ni une liste de premiers, ni une constante encodant la suite, ni une minimisation équivalente à la recherche du prochain premier. Cette condition n'implique pas que l'évaluation de $A(n)$ soit efficace, ni que l'information arithmétique ne réapparaisse dans l'analyse de $A(n)$.
+\end{definition}
+
+\begin{definition}[Opérateurs de multiplication]
+Fixons $n\ge2$ et posons $R_n=\mathbb Z/n\mathbb Z$. Sur l'espace $V_n=\mathbb Q^{R_n}$, muni de la base $(e_b)_{b\in R_n}$, on définit pour $a\in R_n$
+\[
+T_a e_b=e_{ab}.
+\]
+L'\emph{opérateur moyen du monoïde multiplicatif} est
+\[
+\mathcal K_n=\sum_{a\in R_n}T_a.
+\]
+Pour les factorisations, nous notons $K_n$ la transposée de la matrice standard de $\mathcal K_n$; ses lignes sont indexées par l'entrée $b$ et ses colonnes par la sortie $c$ :
+\[
+(K_n)_{b,c}=\#\{a\in R_n:ab\equiv c\pmod n\}.
+\]
+La transposition préserve rang, polynôme caractéristique et forme de Smith; tous les résultats valent donc également pour la matrice standard de $\mathcal K_n$.
+\end{definition}
+
+\begin{definition}[Matrices d'incidence]
+Soit $\mathcal D(n)$ l'ensemble des diviseurs positifs de $n$. On pose
+\[
+R_{b,d}=\mathbf 1_{\gcd(b,n)=d},\qquad
+D_{d,e}=d\,\mathbf 1_{d=e},\qquad
+H_{d,c}=\mathbf 1_{d\mid c},
+\]
+où le résidu $0$ est divisible par tout $d\mid n$ et correspond à la classe de pgcd $n$.
+\end{definition}
+
+\paragraph{Étiquettes.}
+Les affirmations majeures portent une étiquette parmi : \textbf{[CONNU]}, \textbf{[CALCUL EXACT]}, \textbf{[OBSERVATION]}, \textbf{[CONJECTURE]}, \textbf{[LEMME PROUVÉ]}, \textbf{[THÉORÈME PROUVÉ]}, \textbf{[ÉCHEC]} et \textbf{[NOUVEAUTÉ NON VÉRIFIÉE]}.

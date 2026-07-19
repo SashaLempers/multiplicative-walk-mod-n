@@ -1,0 +1,89 @@
+n,family,factorization,prime_label,tau,radical,idempotents,note
+561,Carmichael,3 * 11 * 17,False,8,561,8,universal scalar Fermat false positive
+1105,Carmichael,5 * 13 * 17,False,8,1105,8,universal scalar Fermat false positive
+1729,Carmichael,7 * 13 * 19,False,8,1729,8,universal scalar Fermat false positive
+2465,Carmichael,5 * 17 * 29,False,8,2465,8,universal scalar Fermat false positive
+2821,Carmichael,7 * 13 * 31,False,8,2821,8,universal scalar Fermat false positive
+6601,Carmichael,7 * 23 * 41,False,8,6601,8,universal scalar Fermat false positive
+8911,Carmichael,7 * 19 * 67,False,8,8911,8,universal scalar Fermat false positive
+10585,Carmichael,5 * 29 * 73,False,8,10585,8,universal scalar Fermat false positive
+15841,Carmichael,7 * 31 * 73,False,8,15841,8,universal scalar Fermat false positive
+29341,Carmichael,13 * 37 * 61,False,8,29341,8,universal scalar Fermat false positive
+41041,Carmichael,7 * 11 * 13 * 41,False,16,41041,16,universal scalar Fermat false positive
+46657,Carmichael,13 * 37 * 97,False,8,46657,8,universal scalar Fermat false positive
+52633,Carmichael,7 * 73 * 103,False,8,52633,8,universal scalar Fermat false positive
+62745,Carmichael,3 * 5 * 47 * 89,False,16,62745,16,universal scalar Fermat false positive
+63973,Carmichael,7 * 13 * 19 * 37,False,16,63973,16,universal scalar Fermat false positive
+75361,Carmichael,11 * 13 * 17 * 31,False,16,75361,16,universal scalar Fermat false positive
+4,prime_power,2^2,False,3,2,2,two idempotents although composite
+8,prime_power,2^3,False,4,2,2,two idempotents although composite
+9,prime_power,3^2,False,3,3,2,two idempotents although composite
+16,prime_power,2^4,False,5,2,2,two idempotents although composite
+25,prime_power,5^2,False,3,5,2,two idempotents although composite
+27,prime_power,3^3,False,4,3,2,two idempotents although composite
+32,prime_power,2^5,False,6,2,2,two idempotents although composite
+49,prime_power,7^2,False,3,7,2,two idempotents although composite
+64,prime_power,2^6,False,7,2,2,two idempotents although composite
+81,prime_power,3^4,False,5,3,2,two idempotents although composite
+121,prime_power,11^2,False,3,11,2,two idempotents although composite
+125,prime_power,5^3,False,4,5,2,two idempotents although composite
+128,prime_power,2^7,False,8,2,2,two idempotents although composite
+169,prime_power,13^2,False,3,13,2,two idempotents although composite
+243,prime_power,3^5,False,6,3,2,two idempotents although composite
+256,prime_power,2^8,False,9,2,2,two idempotents although composite
+341,base_2_pseudoprime,11 * 31,False,4,341,4,Fermat base-2 adversary
+645,base_2_pseudoprime,3 * 5 * 43,False,8,645,8,Fermat base-2 adversary
+1387,base_2_pseudoprime,19 * 73,False,4,1387,4,Fermat base-2 adversary
+1905,base_2_pseudoprime,3 * 5 * 127,False,8,1905,8,Fermat base-2 adversary
+2047,base_2_pseudoprime,23 * 89,False,4,2047,4,Fermat base-2 adversary
+2701,base_2_pseudoprime,37 * 73,False,4,2701,4,Fermat base-2 adversary
+3277,base_2_pseudoprime,29 * 113,False,4,3277,4,Fermat base-2 adversary
+4033,base_2_pseudoprime,37 * 109,False,4,4033,4,Fermat base-2 adversary
+4369,base_2_pseudoprime,17 * 257,False,4,4369,4,Fermat base-2 adversary
+4371,base_2_pseudoprime,3 * 31 * 47,False,8,4371,8,Fermat base-2 adversary
+4681,base_2_pseudoprime,31 * 151,False,4,4681,4,Fermat base-2 adversary
+5461,base_2_pseudoprime,43 * 127,False,4,5461,4,Fermat base-2 adversary
+7957,base_2_pseudoprime,73 * 109,False,4,7957,4,Fermat base-2 adversary
+8321,base_2_pseudoprime,53 * 157,False,4,8321,4,Fermat base-2 adversary
+8481,base_2_pseudoprime,3 * 11 * 257,False,8,8481,8,Fermat base-2 adversary
+10261,base_2_pseudoprime,31 * 331,False,4,10261,4,Fermat base-2 adversary
+77,semiprime,7 * 11,False,4,77,4,product of two primes
+143,semiprime,11 * 13,False,4,143,4,product of two primes
+221,semiprime,13 * 17,False,4,221,4,product of two primes
+437,semiprime,19 * 23,False,4,437,4,product of two primes
+899,semiprime,29 * 31,False,4,899,4,product of two primes
+1763,semiprime,41 * 43,False,4,1763,4,product of two primes
+1000036000099,semiprime,1000003 * 1000033,False,4,1000036000099,4,product of two primes
+1000076001443,semiprime,1000037 * 1000039,False,4,1000076001443,4,product of two primes
+30,almost_prime,2 * 3 * 5,False,8,30,8,small number of distinct factors
+42,almost_prime,2 * 3 * 7,False,8,42,8,small number of distinct factors
+66,almost_prime,2 * 3 * 11,False,8,66,8,small number of distinct factors
+70,almost_prime,2 * 5 * 7,False,8,70,8,small number of distinct factors
+78,almost_prime,2 * 3 * 13,False,8,78,8,small number of distinct factors
+102,almost_prime,2 * 3 * 17,False,8,102,8,small number of distinct factors
+105,almost_prime,3 * 5 * 7,False,8,105,8,small number of distinct factors
+110,almost_prime,2 * 5 * 11,False,8,110,8,small number of distinct factors
+130,almost_prime,2 * 5 * 13,False,8,130,8,small number of distinct factors
+154,almost_prime,2 * 7 * 11,False,8,154,8,small number of distinct factors
+165,almost_prime,3 * 5 * 11,False,8,165,8,small number of distinct factors
+170,almost_prime,2 * 5 * 17,False,8,170,8,small number of distinct factors
+182,almost_prime,2 * 7 * 13,False,8,182,8,small number of distinct factors
+186,almost_prime,2 * 3 * 31,False,8,186,8,small number of distinct factors
+190,almost_prime,2 * 5 * 19,False,8,190,8,small number of distinct factors
+195,almost_prime,3 * 5 * 13,False,8,195,8,small number of distinct factors
+210,almost_prime,2 * 3 * 5 * 7,False,16,210,16,small number of distinct factors
+2047,composite_Mersenne,23 * 89,False,4,2047,4,Mersenne form but composite
+8388607,composite_Mersenne,47 * 178481,False,4,8388607,4,Mersenne form but composite
+536870911,composite_Mersenne,233 * 1103 * 2089,False,8,536870911,8,Mersenne form but composite
+137438953471,composite_Mersenne,223 * 616318177,False,4,137438953471,4,Mersenne form but composite
+60,highly_composite,2^2 * 3 * 5,False,12,30,8,large divisor count
+120,highly_composite,2^3 * 3 * 5,False,16,30,8,large divisor count
+180,highly_composite,2^2 * 3^2 * 5,False,18,30,8,large divisor count
+240,highly_composite,2^4 * 3 * 5,False,20,30,8,large divisor count
+360,highly_composite,2^3 * 3^2 * 5,False,24,30,8,large divisor count
+720,highly_composite,2^4 * 3^2 * 5,False,30,30,8,large divisor count
+840,highly_composite,2^3 * 3 * 5 * 7,False,32,210,16,large divisor count
+1260,highly_composite,2^2 * 3^2 * 5 * 7,False,36,210,16,large divisor count
+1680,highly_composite,2^4 * 3 * 5 * 7,False,40,210,16,large divisor count
+2520,highly_composite,2^3 * 3^2 * 5 * 7,False,48,210,16,large divisor count
+5040,highly_composite,2^4 * 3^2 * 5 * 7,False,60,210,16,large divisor count

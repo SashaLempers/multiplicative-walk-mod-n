@@ -1,0 +1,45 @@
+{
+  "audit_date": "2026-07-19",
+  "impact": "Prime can be audited and its finite checks rerun, but its current manuscript cannot be rebuilt from zero.",
+  "missing_exact_sources": [
+    "theory/jordan_form.tex",
+    "theory/absorption_distribution.tex"
+  ],
+  "policy": "No reconstruction from PDF is included as an original source.",
+  "recursive_occurrences_inspected": 4347,
+  "search_result": "No exact source file was found in the six root archives or their recursively nested ZIP members during the 2026-07-19 audit.",
+  "searched_archives": [
+    {
+      "filename": "NvsNVP_source_minimal_corrective_v2_2026-07-18(1).zip",
+      "sha256": "d19a8caf101ef368f2bf6f2840d776cc9527d7d4ea7bb7d07b1aac216c10aa31",
+      "size_bytes": 5845123
+    },
+    {
+      "filename": "reverse_hessian_compound_extension_2026-07-17(1).zip",
+      "sha256": "c73eecfb441f7bfcde20fa67d7f9b23ed8c780d03f8e8aa3c5e57772824fc352",
+      "size_bytes": 82006
+    },
+    {
+      "filename": "reverse_hessian_combined_full_forensic_archive.zip",
+      "sha256": "89ef698b3367473d95b02aeb3bedafe2dd2968ed1f31aac425d16a545adbad3c",
+      "size_bytes": 45883990
+    },
+    {
+      "filename": "reverse_hessian_combined_clean(1).zip",
+      "sha256": "0f24b54b472b657198c4723d713d3031c8bf699daa21723b1efdeb98ea17f76f",
+      "size_bytes": 761248
+    },
+    {
+      "filename": "reverse_hessian_nxn_audit_revised_full(2).zip",
+      "sha256": "8a165b082742b4ad04cdb9a7097cdcb400052179b9f9492e72da05aaa8dcb67f",
+      "size_bytes": 33709725
+    },
+    {
+      "filename": "reverse_hessian_VP_VNP_upgrade(2)(2).zip",
+      "sha256": "285d31817abaedd0fb61d0c62f3cd099ceaf3d278283860255e1109f2bb018e1",
+      "size_bytes": 11398630
+    }
+  ],
+  "status": "BLOCKING_SOURCE_GAP",
+  "unique_recursive_contents_inspected": 582
+}

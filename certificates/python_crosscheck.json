@@ -1,0 +1,7 @@
+{
+  "certificate_policy": "Scientific values only; runtime versions, telemetry and absolute paths are excluded.",
+  "characteristic_polynomial_n_2_12": true,
+  "exact_arithmetic": true,
+  "rank_equals_tau_n_2_24": true,
+  "smith_formula_n_2_16": true
+}

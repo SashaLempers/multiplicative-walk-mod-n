@@ -1,0 +1,562 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{pdflscape}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{url}
+\hypersetup{
+ colorlinks=true,
+ linkcolor=blue!50!black,
+ citecolor=green!35!black,
+ urlcolor=blue!60!black,
+ pdftitle={Structures exactes de la marche multiplicative modulo n},
+ pdfauthor={Rapport de recherche reproductible}
+}
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\lhead{Prime Discovery Project}
+\rhead{Deuxième campagne -- 16 juillet 2026}
+\cfoot{\thepage}
+\setlength{\parskip}{0.43em}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollaire}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+\newcommand{\status}[1]{\textbf{[#1]}}
+\newcommand{\phasebilan}[1]{%
+ \par\medskip\noindent
+ \fcolorbox{black!25}{black!3}{%
+ \parbox{0.93\linewidth}{\textbf{Bilan de phase.} #1}}%
+ \par\medskip}
+
+\title{\textbf{Structures exactes de la marche multiplicative modulo $n$}\\
+\large Deuxième campagne : forme de Smith, forme de Jordan, loi d'absorption et audits}
+\author{Rapport de recherche reproductible}
+\date{16 juillet 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Le projet a poursuivi la recherche de structures non circulaires liées aux
+nombres premiers à partir de la table multiplicative de
+$\mathbb Z/n\mathbb Z$. Aucun générateur exact et efficace de tous les
+nombres premiers n'est revendiqué. La première campagne avait démontré que la
+matrice naturelle
+$K_n(b,c)=\#\{a\bmod n:ab\equiv c\pmod n\}$ est équivalente sur
+$\mathbb Z$ à la diagonale des diviseurs, avec une formule explicite de sa
+forme normale de Smith. La deuxième campagne détermine sa forme de Jordan
+complète, son polynôme minimal, un critère exact de carré-liberté par
+diagonalisabilité, ainsi que la loi complète du temps nécessaire pour qu'un
+produit de résidus uniformes atteigne zéro. Cette loi donne une fonction
+génératrice rationnelle, une récurrence minimale et une asymptotique exacte de
+la queue. Une première formule prouve que l'espérance n'est jamais entière
+pour $n=p^\alpha q$ avec $p\ne q$ premiers. Une congruence à dénominateur
+contrôlé traite ensuite tout $p^\alpha q^\beta$ et donne la non-intégralité
+pour les premiers suffisamment séparés. Enfin, la conjecture est démontrée
+pour toute la famille $p^2q^\beta$ lorsque $p<q$. Une recherche rationnelle
+exacte jusqu'à $10^6$ ne trouve aucune exception à la conjecture selon
+laquelle l'espérance est entière seulement pour les puissances premières.
+
+L'audit bibliographique corrige un point important : le spectre et le
+polynôme caractéristique sont \status{CONNU} par spécialisation d'un théorème
+général d'Ayyer--Steinberg; ils ne sont plus présentés comme potentiellement
+nouveaux. La forme de Smith, la structure de Jordan au paramètre uniforme
+dégénéré et la loi d'absorption complète restent
+\status{NOUVEAUTÉ NON VÉRIFIÉE}. Les preuves sont indépendantes des calculs;
+les expériences exactes sous Wolfram Language sont contre-vérifiées par une
+implémentation Python/SymPy et, pour le balayage millionnaire, par un scanner
+C++/GMP rationnel exact.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Résumé exécutif}
+
+La mission privilégie une conclusion modeste mais démontrée à une formule
+spectaculaire et circulaire. La deuxième campagne apporte cinq résultats
+principaux.
+
+\status{THÉORÈME PROUVÉ} La forme entière de $K_n$ est
+$\operatorname{diag}(d:d\mid n)\oplus0_{n-\tau(n)}$, ce qui donne le rang et
+les invariants de Smith. Cette partie du résultat ne nécessite ni primalité ni
+factorisation dans la définition de la matrice.
+
+\status{THÉORÈME PROUVÉ} Pour
+$n=\prod p^{\alpha_p}$, la forme de Jordan est explicitement indexée par les
+sous-ensembles de facteurs premiers et par les coefficients des produits
+$\prod(1+z+\cdots+z^{\alpha_p-1})$. En particulier, $K_n$ est diagonalisable
+si et seulement si $n$ est sans facteur carré; la taille maximale d'un bloc
+non nul est $1+\Omega(n)-\omega(n)$.
+
+\status{THÉORÈME PROUVÉ} Le temps d'absorption $T_n$ de la marche
+multiplicative est le maximum de variables indépendantes, chacune étant une
+loi binomiale négative décalée. Sa queue est une somme finie de termes
+$\rho^tQ(t)$; sa fonction génératrice a un dénominateur minimal explicite.
+L'ordre de la récurrence de la queue vaut $1$ exactement lorsque $n$ est
+premier.
+
+\status{THÉORÈME PROUVÉ} Pour $n=p^\alpha q$ avec $p\ne q$ premiers,
+\[
+ a(n)=\mathbb E[T_n]=\alpha(p-1)+1+
+ \frac{q^\alpha(q-1)}{(p+q-1)^\alpha},
+\]
+et cette valeur n'est jamais entière.
+
+\status{THÉORÈME PROUVÉ} Pour $n=p^\alpha q^\beta$, la quantité
+$(p+q-1)^{\alpha+\beta-1}a(n)$ est entière et possède une congruence explicite
+modulo $p+q-1$. Cette obstruction prouve la conjecture pour les premiers assez
+séparés. Plus fortement, si $p<q$, alors $a(p^2q^\beta)$ n'est jamais entier,
+quel que soit $\beta\ge1$. La conjecture générale d'intégralité reste ouverte.
+
+\status{CONNU} Le multiensemble spectral de la marche multiplicative est une
+spécialisation des résultats d'Ayyer--Steinberg~\cite{AyyerSteinberg2020}.
+La correction de ce statut est un résultat de l'audit, non un détail éditorial.
+
+\status{ÉCHEC} Le critère de rang reste théoriquement équivalent à
+$\tau(n)=2$ et son calcul direct manipule une matrice $n\times n$; il ne
+constitue donc pas un test de primalité compétitif. Les évaluations scalaires
+de Frobenius acceptent en outre tous les nombres de Carmichael.
+
+\section{Phase 0 -- définition du succès}
+
+\begin{longtable}{p{2.55cm}p{10.8cm}}
+\toprule
+Critère & Question opérationnelle \\\midrule
+Exactitude & La construction produit-elle ou reconnaît-elle exactement les nombres premiers?\\
+Non-circularité & La définition initiale omet-elle indicatrice, test, liste et encodage des premiers?\\
+Naturalité & L'objet provient-il d'une structure indépendante : anneau, monoïde, graphe, opérateur ou processus?\\
+Calculabilité & L'invariant ou la loi sont-ils effectivement calculables pour une entrée donnée?\\
+Complexité & Le coût est-il polynomial en $\log n$, ou au moins comparable aux méthodes existantes?\\
+Preuve & L'assertion universelle est-elle démontrée au lieu d'être seulement testée?\\
+Généralité & Le domaine de validité est-il infini et précisément quantifié?\\
+Nouveauté & Les formulations équivalentes ont-elles été recherchées dans des sources identifiées?\\
+Fécondité & Le mécanisme produit-il d'autres invariants, classifications ou obstructions?\\
+\bottomrule
+\end{longtable}
+
+Niveaux retenus : niveau 1, générateur exact non circulaire; niveau 2,
+caractérisation nouvelle nécessaire et suffisante; niveau 3, théorème non
+trivial sur une structure liée aux premiers; niveau 4, conjecture précise et
+robuste. Le paquet atteint le niveau 3. Les signatures de primalité obtenues
+ne sont pas classées au niveau 2, car leur évaluation efficace utilise déjà la
+factorisation ou un objet de taille $n$.
+
+\phasebilan{Le succès exige simultanément exactitude, preuve et audit du coût. Une caractérisation exacte mais exponentielle en la taille binaire reste un résultat de structure, non un nouvel algorithme.}
+
+\section{Phase 1 -- cartographie de l'existant}
+
+Les familles historiques et algorithmiques de contrôle incluent Mills,
+Willans--Wilson, les représentations diophantiennes, AKS, les graphes de
+Cayley unitaires et les détecteurs par partitions
+\cite{Mills1947,Willans1964,JonesEtAl1976,AKS2004,KlotzSander2007,CraigVanIttersumOno2024}.
+La cartographie détaillée est dans
+\texttt{literature/literature\_map.md}.
+
+La poursuite bibliographique a ajouté trois antériorités directement
+pertinentes. McNew a défini exactement la marche multiplicative uniforme et
+a étudié son espérance et son comportement moyen~\cite{McNew2017}.
+Ayyer--Steinberg ont obtenu le spectre complet de modèles généraux de marches
+affines et multiplicatives sur les anneaux et modules finis
+\cite{AyyerSteinberg2020}. Iima--Iwamatsu ont étudié la décomposition de
+Jordan des produits tensoriels de blocs, outil connu utilisé dans notre
+preuve~\cite{IimaIwamatsu2009}.
+
+\begin{longtable}{p{3.1cm}p{4.15cm}p{4.15cm}p{3cm}}
+\toprule
+Famille & Ce qu'elle réalise & Information encodée / coût & Verdict \\\midrule
+Mills & Valeurs premières $\lfloor A^{3^n}\rfloor$. & Constante effective dépendant de premiers et d'intervalles courts. & Exact existentiel, non compétitif.\\
+Wilson/Willans & Formules finies pour $p_n$. & Test exact coûteux agrégé par planchers et sommes. & Forme fermée sans gain.\\
+Diophantien & Projection positive d'un polynôme explicite. & Recherche existentielle de haute dimension. & Exact logique, pas générateur pratique.\\
+Frobenius/AKS & Identité polynomiale caractérisant les premiers. & Calcul polynomial après réduction structurée. & Référence connue.\\
+Marche multiplicative & Temps moyen avant produit nul. & Processus naturel sur tout l'anneau. & McNew : antériorité directe.\\
+Marches sur anneaux & Spectres par représentations de monoïdes. & Cadre général incluant la marche pure. & Spectre de $K_n$ connu par spécialisation.\\
+Produits de Jordan & Décomposition de $J_r\otimes J_s$. & Algèbre linéaire / Clebsch--Gordan. & Outil connu; application arithmétique à auditer.\\
+Cayley unitaire & Spectre en sommes de Ramanujan. & Utilise déjà l'inversibilité modulo $n$. & Contrôle connu.\\
+Idempotents & $2^{\omega(n)}$ solutions de $x^2=x$. & Voit les facteurs distincts, pas les exposants. & Puissances premières faux positifs.\\
+Partitions & Identités modulaires détectant les premiers. & Structure de formes modulaires. & Résultat récent déjà publié.\\
+\bottomrule
+\end{longtable}
+
+\phasebilan{Le spectre a été déclassé de « nouveauté non vérifiée » à « connu par spécialisation ». La forme de Smith, la dégénérescence de Jordan et la loi complète sont désormais les objets réellement soumis à l'audit de nouveauté.}
+
+\section{Phase 2 -- décomposition du problème}
+
+Huit axes ont été séparés : indicateur exact, génération ordonnée, lieu de
+zéros, rang et spectre, orbites modulaires, approximations corrigées,
+transformées arithmétiques et combinatoire des résidus. La première campagne
+avait sélectionné l'axe matriciel parce qu'il produit un théorème même lorsque
+le critère de primalité est inefficace. La deuxième campagne a décomposé cet
+axe en quatre sous-problèmes : structure entière, structure de Jordan,
+interprétation probabiliste et arithmétique de l'espérance.
+
+Le principe de non-circularité est définitionnel : utiliser toute la table de
+multiplication est admis; sélectionner les unités, les facteurs ou les
+premiers dans la définition ne l'est pas. L'analyse peut ensuite révéler que
+la table encode les diviseurs, mais cette réapparition doit être déclarée dans
+l'audit.
+
+\phasebilan{La nouvelle séparation distingue nettement le multiensemble spectral, déjà connu, des blocs de Jordan, de la loi d'absorption et de l'intégralité de son espérance.}
+
+\section{Phase 3 -- vingt directions et sélection}
+
+Les vingt fiches détaillées restent dans
+\texttt{results/candidate\_formulas.md}; les scores sont dans
+\texttt{data/processed/candidate\_scores.csv}. Les cinq familles initiales
+étaient : opérateur moyen multiplicatif, Cayley unitaire, Frobenius
+polynomial/scalar, PGCD binomial et idempotents. La deuxième campagne a
+poursuivi les deux ramifications les plus fécondes de l'opérateur moyen :
+forme de Jordan et temps d'absorption.
+
+\begin{longtable}{p{1.2cm}p{4.2cm}p{5.8cm}p{3cm}}
+\toprule
+ID & Direction & Sortie de la campagne & Statut \\\midrule
+C01 & Opérateur moyen & Smith, rang, compression par les diviseurs. & Théorème prouvé.\\
+C02 & Algèbre / blocs & Forme de Jordan complète et polynôme minimal. & Théorème prouvé.\\
+C03 & Cayley unitaire & Rang $\operatorname{rad}(n)$. & Connu.\\
+C05--C06 & Frobenius & Contraste polynomial/scalar; obstruction Carmichael. & Échec productif.\\
+C07 & PGCD binomial & Détection des puissances premières. & Connu.\\
+C09 & Idempotents & Classification des faux positifs. & Connu.\\
+C21 & Temps d'absorption & Loi exacte, récurrence et queue asymptotique. & Théorème prouvé.\\
+C22 & Intégralité de $a(n)$ & Congruence à deux premiers; familles $p^\alpha q$ et $p^2q^\beta$ prouvées; recherche jusqu'à $10^6$. & Théorèmes partiels + conjecture.\\
+\bottomrule
+\end{longtable}
+
+\phasebilan{La poursuite n'a pas créé de nouvelles directions artificielles : elle a exploité jusqu'au bout la piste qui combinait naturalité, preuve et valeur même sans algorithme de primalité.}
+
+\section{Phase 4 -- construction de données exactes}
+
+Tous les calculs décisifs utilisent des entiers, rationnels ou polynômes
+exacts. Les scripts Wolfram sont dans \texttt{wolfram/}; les contre-vérifications
+Python/SymPy sont dans \texttt{verification/}.
+
+\begin{center}
+\begin{tabular}{p{5.7cm}p{3.7cm}p{4.3cm}}
+\toprule
+Objet & Wolfram exact & Vérification indépendante \\\midrule
+Rang / polynôme caractéristique de $K_n$ & $n\le80$ / $n\le30$ & SymPy : $n\le24$ / $n\le12$\\
+Forme de Smith & $n\le24$ & SymPy : $n\le16$\\
+Forme de Jordan de la compression & $2\le n\le500$ & SymPy : $2\le n\le120$\\
+Polynôme minimal prédit sur $K_n$ & $2\le n\le40$ & Contrôle par blocs compressés\\
+Loi d'absorption contre matrice directe & $n\le40$, $1\le t\le10$ & $n\le30$, $1\le t\le8$\\
+Formule fermée de l'espérance & $2\le n\le500$ & $2\le n\le500$\\
+Dénominateur minimal de la queue & $2\le n\le100$ & Identité symbolique / exemples CSV\\
+Formule $a(p^\alpha q)$ & $6960$ triples exacts & Démonstration universelle\\
+Formule et congruence $p^\alpha q^\beta$ & $3300$ quadruplets exacts & Contrôle Python/SymPy indépendant\\
+Famille $p^2q^\beta$, $p<q$ & $37\,920$ cas exacts & Formule, divisibilité et non-intégralité\\
+Conjecture d'intégralité & --- & Tous les $2\le n\le10^6$\\
+Carmichael / Frobenius scalaire & $n\le10^5$ / $2\cdot10^5$ & Balayage indépendant\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le contrôle d'intégralité a produit exactement $78\,734$ valeurs entières,
+soit le nombre de puissances premières dans $[2,10^6]$; aucune autre valeur
+n'est apparue. Ce nombre fini n'est pas utilisé comme preuve de la conjecture.
+Les contrôles bivariés comprennent $3300$ quadruplets
+$(p,q,\alpha,\beta)$ pour la formule et la congruence, ainsi que $37\,920$
+triplets $(p,q,\beta)$ pour la famille $p^2q^\beta$ avec $p<q$. Les données de
+Jordan, d'absorption et d'intégralité à deux premiers sont exportées dans
+\texttt{data/raw/jordan\_examples.csv},
+\texttt{data/raw/absorption\_examples.csv} et
+\texttt{data/raw/two\_prime\_integrality\_examples.csv}.
+
+\phasebilan{Les plages de calcul servent à détecter les erreurs de formule et les cas dégénérés. L'universalité repose exclusivement sur les preuves ci-dessous.}
+
+\input{theory/definitions}
+
+\section{Phase 5 -- détection de structures}
+
+\status{OBSERVATION} Les lignes de $K_n$ ne dépendent que de
+$\gcd(b,n)$; une ligne de classe $d$ vaut $d$ aux colonnes multiples de $d$
+et zéro ailleurs. Cette observation donne la factorisation $K_n=RDH$.
+
+\status{CALCUL EXACT} Les blocs de Jordan des compressions ont révélé une
+structure tensorielle : pour une puissance première, un seul bloc non trivial
+apparaît; le théorème chinois transforme ensuite le problème en produits
+tensoriels de blocs unipotents.
+
+\status{CALCUL EXACT} Les probabilités de survie pour une puissance première
+sont toujours une exponentielle multipliée par un polynôme. Le degré du
+polynôme coïncide avec la taille du bloc de Jordan moins un, ce qui a conduit
+à la fonction génératrice minimale.
+
+\status{ÉCHEC} Une première implémentation symbolique de la somme des moments
+appliquait une dérivation après substitution numérique. Le contrôle matriciel
+a détecté l'erreur; le code a été corrigé avant certification et aucune sortie
+ambiguë n'est conservée.
+
+\phasebilan{La structure probabiliste et la structure de Jordan sont deux lectures du même produit tensoriel premier-puissance.}
+
+\input{theory/lemmas}
+\input{theory/proofs}
+\input{theory/jordan_form}
+\input{theory/absorption_distribution}
+
+\section{Phase 6 -- conjectures précises}
+\input{theory/conjectures}
+\phasebilan{La conjecture d'intégralité est désormais démontrée sur plusieurs familles infinies et soutenue par un balayage exact, mais les régimes équilibrés restants demeurent explicitement conjecturaux.}
+
+\section{Phase 7 -- attaque théorique}
+
+La chaîne de preuve combine cinq méthodes : congruences élémentaires pour le
+nombre de solutions; équivalence unimodulaire pour la forme de Smith;
+compression $AB/BA$ pour les blocs non nuls; théorème chinois et
+Clebsch--Gordan pour la forme de Jordan; valuations et
+inclusion--exclusion pour la loi d'absorption.
+
+Le passage premier-puissance est décisif. La compression de $K_{p^\alpha}$
+contient un bloc rationnel qui est une fonction inversible d'un nilpotent
+régulier; son type de Jordan est donc déterminé exactement. La loi du temps
+d'absorption se réécrit parallèlement comme une loi binomiale négative
+décalée. Les deux descriptions se recombinent par indépendance CRT.
+
+Les théorèmes d'intégralité utilisent d'abord une simplification fermée de
+$\mathbb E[\min(T_{p^\alpha},T_q)]$, puis une identité binomiale bivariée qui
+contrôle exactement le dénominateur de
+$\mathbb E[\min(T_{p^\alpha},T_{q^\beta})]$. Une réduction modulo
+$p+q-1$ fournit l'obstruction générale; le cas $p^2q^\beta$ se ferme par deux
+arguments de divisibilité selon que $p$ divise ou non $p+q-1$. Aucun de ces
+arguments ne dépend du balayage jusqu'à $10^6$.
+
+\phasebilan{Les calculs ont généré les énoncés; les preuves les réduisent à des lemmes indépendants de toute plage numérique.}
+
+\section{Phase 8 -- contre-exemples et tests adversariaux}
+
+Pour les pistes rejetées, les faux positifs sont structurels : 341 passe la
+première évaluation scalaire de Frobenius, 561 passe les deux à huit premières,
+et tous les nombres de Carmichael passent toutes les évaluations scalaires.
+Les puissances premières composées réfutent le critère « deux idempotents »;
+les puissances $p^\alpha$ réfutent une lecture naïve du PGCD binomial comme
+détecteur des seuls premiers.
+
+Pour la forme de Jordan, les recherches ont ciblé les collisions de valeurs
+propres, les puissances premières élevées et les produits contenant plusieurs
+exposants non triviaux. Les cas $36$, $72$ et $360$ contrôlent notamment les
+blocs multiples : à $n=36$, la valeur propre $12$ porte des blocs de tailles
+$3$ et $1$; à $n=72$, la valeur propre $24$ porte des blocs de tailles $4$ et
+$2$.
+
+Pour l'intégralité, les composés sans facteur carré, les puissances mixtes et
+les entiers hautement composés ont été inclus jusqu'à $10^6$. L'absence de
+contre-exemple est consignée comme \status{CALCUL EXACT}, non comme preuve.
+
+\phasebilan{Chaque piste est attaquée par les familles susceptibles d'imiter les premiers; les échecs sont conservés dans le paquet.}
+
+\section{Phase 9 -- audit de complexité}
+
+Construire directement $K_n$ demande $O(n^2)$ mises à jour et une mémoire de
+même ordre dans la représentation dense. Le rang, la forme de Smith ou la
+forme de Jordan exacts sont donc au moins polynomiaux en $n$, c'est-à-dire
+exponentiels en la longueur binaire $\log n$. Les formules fermées réduisent
+la dimension à $\tau(n)$ ou à $2^{\omega(n)}$, mais elles utilisent alors la
+factorisation complète de $n$.
+
+La loi d'absorption peut être simulée sans factoriser, mais les formules de
+probabilité et d'espérance du rapport sont factorisées. Elles décrivent le
+processus; elles ne fournissent pas un moyen plus rapide de factoriser ni de
+tester la primalité. Cela reste très éloigné des tests polynomiaux en
+$\log n$, dont AKS est la référence théorique~\cite{AKS2004}.
+
+\phasebilan{Existence d'un invariant naturel : oui. Expression fermée : oui. Nouvel algorithme efficace de primalité : non.}
+
+\section{Phase 10 -- audit de nouveauté}
+
+\begin{longtable}{p{4.05cm}p{4.05cm}p{4.65cm}p{2.1cm}}
+\toprule
+Résultat candidat & Plus proche antériorité & Différence exacte & Statut \\\midrule
+Forme de Smith de $K_n$ & Théorie des monoïdes finis; recherches ciblées & Équivalence entière à la diagonale des diviseurs et invariants explicites & Nouveauté non vérifiée\\
+Spectre / polynôme caractéristique & Ayyer--Steinberg (2020) & Spécialisation à la marche multiplicative uniforme sur $\mathbb Z/n\mathbb Z$ & Connu\\
+Forme de Jordan complète & Produits tensoriels de blocs; Iima--Iwamatsu & Application arithmétique au paramètre uniforme dégénéré; blocs et polynôme minimal explicites & Nouveauté non vérifiée\\
+Espérance de la marche & McNew (2017) & Processus et espérance déjà étudiés & Connu\\
+Loi complète / récurrence minimale & McNew; théorie générale des marches & Répartition exacte pour tout $n$, pôles et ordres explicites & Nouveauté non vérifiée\\
+Non-intégralité pour $p^\alpha q$ & Conjecture signalée par McNew & Sous-famille infinie démontrée avec formule fermée & Nouveauté non vérifiée\\
+Congruence $p^\alpha q^\beta$ et famille $p^2q^\beta$ & McNew; recherches ciblées sur l'intégralité & Dénominateur contrôlé, obstruction modulaire et nouvelle famille infinie démontrée & Nouveauté non vérifiée\\
+Obstruction Carmichael scalaire & Théorie classique de Carmichael & Application universelle aux évaluations de Frobenius & Corollaire prouvé; nouveauté non vérifiée\\
+\bottomrule
+\end{longtable}
+
+Les requêtes et sources sont consignées dans
+\texttt{literature/literature\_map.md}. La formulation autorisée est :
+\status{NOUVEAUTÉ NON VÉRIFIÉE} aucune antériorité équivalente n'a été trouvée
+dans les sources effectivement examinées. Une recherche dans MathSciNet,
+zbMATH et la littérature spécialisée des algèbres de semi-groupes reste
+nécessaire avant toute revendication de nouveauté.
+
+\phasebilan{Le rapport corrige une revendication potentielle lorsque l'antériorité apparaît et maintient un statut prudent pour le reste.}
+
+\section{Phase 11 -- voies prioritaires}
+
+Les prochaines voies sont désormais mieux ciblées :
+\begin{enumerate}[label=(\arabic*)]
+\item traiter les cas équilibrés à deux facteurs premiers non couverts par les
+théorèmes : pour $p<q$, exposants $\alpha,\beta\ge2$ avec $\alpha\ne2$ et
+sans l'inégalité de séparation suffisante;
+\item déterminer la forme de Smith de l'opérateur analogue sur d'autres
+anneaux finis principaux;
+\item classifier les opérateurs pondérés $K_{n,w}$ et séparer les poids qui
+créent de vraies informations de ceux qui réinjectent la factorisation;
+\item établir une obstruction de type Carmichael pour une classe formalisée
+plus large de tests scalaires;
+\item étudier les moments, quantiles et valeurs extrêmes de $T_n$ à partir de
+la loi exacte sans masquer le coût de la factorisation.
+\end{enumerate}
+
+\phasebilan{La forme de Jordan n'est plus une question ouverte du projet; l'intégralité et les extensions d'anneaux deviennent les problèmes prioritaires.}
+
+\section{Phase 12 -- stratégie de repli productive}
+
+L'échelle de repli a atteint plusieurs niveaux utiles sans prétendre résoudre
+la génération des premiers : identité entière exacte, phénomène de Jordan,
+loi probabiliste complète, congruence bivariée, plusieurs familles infinies de non-intégralité et
+résultat négatif infini sur les tests scalaires. Les signatures de primalité
+sont conservées comme corollaires structurels, non comme algorithmes.
+
+\phasebilan{Le paquet préfère un théorème de structure et une frontière d'échec précise à une formule de primalité artificielle.}
+
+\section{Phase 13 -- certification et reproductibilité}
+
+Le noyau primaire est Wolfram Language 15.0.0 pour Linux x86 (64-bit), daté du
+6 mai 2026. Les composants de la deuxième campagne ont été exécutés dans le
+noyau Wolfram connecté; le conteneur local ne disposait pas de
+\texttt{wolframscript}. La contre-vérification locale utilise Python 3.13.5,
+SymPy 1.14.0 et \texttt{fractions.Fraction}; le balayage exact jusqu'à
+$10^6$ utilise C++17 et les rationnels canoniques \texttt{mpq\_class} de GMP.
+
+Les fichiers principaux sont :
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{wolfram/06\_jordan\_absorption.wl};
+\item \texttt{verification/jordan\_absorption\_crosscheck.py};
+\item \texttt{verification/integrality\_scan.cpp};
+\item \texttt{certificates/second\_campaign\_exact\_results.txt};
+\item \texttt{certificates/second\_campaign\_python\_crosscheck.json};
+\item \texttt{certificates/hashes.sha256}.
+\end{itemize}
+
+Les temps indiqués servent seulement à reproduire l'environnement; ils ne
+constituent pas un benchmark de complexité. Les hachages sont recalculés après
+compilation et inspection visuelle du PDF.
+
+\phasebilan{Chaque résultat nouveau de la deuxième campagne est relié à une preuve, un script exact et au moins une seconde méthode ou un contrôle direct.}
+
+\section{Phase 14 -- livrables}
+
+L'arborescence demandée est conservée. Le PDF, sa source, les preuves, les
+scripts, les CSV, les certificats et les résultats courts sont fournis. Les
+fichiers de la première campagne ne sont pas supprimés; leurs statuts sont
+corrigés lorsque l'audit bibliographique a progressé.
+
+\section{Audit anti-tautologie final}
+
+\begin{enumerate}
+\item La définition de $K_n$ et de la marche utilise uniquement la
+multiplication modulo $n$ et l'uniformité sur tous les résidus. Elle ne
+contient ni test de primalité, ni liste de premiers, ni factorisation.
+\item La preuve révèle que les collisions de la table regroupent les lignes
+par $\gcd(b,n)$. L'information de divisibilité est donc implicitement présente
+dans l'objet complet.
+\item Le critère $\operatorname{rang}K_n=2$ est exactement
+$\tau(n)=2$. Le présenter comme un test algorithmique nouveau serait trompeur.
+\item La diagonalisabilité détecte la carré-liberté et la récurrence d'ordre
+$1$ détecte la primalité, mais les formules permettant de les lire directement
+utilisent la factorisation.
+\item Les fonctions de primalité ou de factorisation dans les scripts servent
+à étiqueter les données, construire des familles adversariales et contrôler
+les identités; elles ne définissent ni $K_n$ ni $T_n$.
+\item La conjecture d'intégralité n'est pas utilisée comme indicatrice dans une
+construction; elle est une question arithmétique sur une espérance déjà
+définie indépendamment. Les formules $p^\alpha q^\beta$ supposent les facteurs
+connus et ne constituent donc pas une procédure de factorisation cachée.
+\end{enumerate}
+
+\section{Conclusion}
+
+La deuxième campagne ne produit pas un générateur exact et efficace des
+nombres premiers. Elle produit une description beaucoup plus complète d'un
+objet naturel : forme de Smith, forme de Jordan, polynôme minimal, loi
+d'absorption, fonction génératrice et asymptotique. Elle corrige également le
+statut du spectre, désormais reconnu comme connu par spécialisation, et prouve
+plusieurs sous-familles infinies de la conjecture d'intégralité, dont tous les
+$p^2q^\beta$ lorsque le premier portant l'exposant $2$ est le plus petit.
+
+Le résultat le plus solide est donc de niveau 3 : un ensemble de théorèmes
+structurels et probabilistes exacts, accompagnés d'un audit de complexité qui
+empêche de les transformer artificiellement en « formule miracle ». La
+question ouverte la plus précise est maintenant l'intégralité de $a(n)$ dans
+les cas équilibrés à deux facteurs premiers qui échappent à la congruence
+suffisante, puis pour trois facteurs premiers distincts ou davantage.
+
+\begin{thebibliography}{99}
+\bibitem{Mills1947}
+W. H. Mills, ``A prime-representing function'', \emph{Bull. Amer. Math. Soc.}
+53 (1947), 604. DOI: 10.1090/S0002-9904-1947-08849-2.
+
+\bibitem{Willans1964}
+C. P. Willans, ``On formulae for the nth prime number'', \emph{Math. Gazette}
+48 (1964), 413--415. DOI: 10.2307/3611701.
+
+\bibitem{JonesEtAl1976}
+J. P. Jones, D. Sato, H. Wada et D. Wiens, ``Diophantine Representation of
+the Set of Prime Numbers'', \emph{Amer. Math. Monthly} 83 (1976), 449--464.
+DOI: 10.1080/00029890.1976.11994142.
+
+\bibitem{AKS2004}
+M. Agrawal, N. Kayal et N. Saxena, ``PRIMES is in P'', \emph{Ann. of Math.}
+160 (2004), 781--793. DOI: 10.4007/annals.2004.160.781.
+
+\bibitem{AGP1994}
+W. R. Alford, A. Granville et C. Pomerance, ``There are infinitely many
+Carmichael numbers'', \emph{Ann. of Math.} 139 (1994), 703--722.
+DOI: 10.2307/2118576.
+
+\bibitem{KlotzSander2007}
+W. Klotz et T. Sander, ``Some properties of unitary Cayley graphs'',
+\emph{Electron. J. Combin.} 14 (2007), R45. DOI: 10.37236/963.
+
+\bibitem{CraigVanIttersumOno2024}
+W. Craig, J.-W. van Ittersum et K. Ono, ``Integer partitions detect the
+primes'', \emph{Proc. Natl. Acad. Sci. USA} 121 (2024).
+DOI: 10.1073/pnas.2409417121.
+
+\bibitem{McNew2017}
+N. McNew, ``Random multiplicative walks on the residues modulo $n$'',
+\emph{Mathematika} 63 (2017), 602--621.
+DOI: 10.1112/S0025579317000109.
+
+\bibitem{AyyerSteinberg2020}
+A. Ayyer et B. Steinberg, ``Random walks on rings and modules'',
+\emph{Algebraic Combinatorics} 3 (2020), 309--329.
+DOI: 10.5802/alco.94.
+
+\bibitem{IimaIwamatsu2009}
+K.-i. Iima et R. Iwamatsu, ``On the Jordan decomposition of tensored matrices
+of Jordan canonical forms'', \emph{Math. J. Okayama Univ.} 51 (2009),
+133--148. DOI: 10.18926/mjou/33218.
+
+\bibitem{Ribenboim1996}
+P. Ribenboim, \emph{The New Book of Prime Number Records}, 3e éd., Springer,
+1996. DOI: 10.1007/978-1-4612-0759-7.
+
+\bibitem{CrandallPomerance2005}
+R. Crandall et C. Pomerance, \emph{Prime Numbers: A Computational
+Perspective}, 2e éd., Springer, 2005. DOI: 10.1007/0-387-28979-8.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+REPRODUCTION LOG
+================
+
+Date du paquet: 2026-07-16 (Europe/Paris).
+
+1. Calculs primaires effectués dans Wolfram Language 15.0.0, Linux x86 (64-bit), noyau daté du 6 mai 2026.
+2. Vérifications exactes consignées dans exact_results.txt.
+3. Contre-vérification indépendante exécutée avec Python 3.13.5 et SymPy 1.14.0.
+4. Génération locale des données: python3 verification/python_crosscheck.py et script de construction du paquet.
+5. Compilation du rapport prévue par: latexmk -pdf main_report.tex (ou pdflatex/bibtex en plusieurs passes).
+6. Les durées Wolfram sont indicatives et dépendent du noyau; elles ne constituent pas un benchmark algorithmique.
+7. Les CSV `data/raw` contiennent les valeurs exactes, sans flottants ordinaires.
+
+Commandes de reproduction:
+  cd prime_discovery_project
+  wolframscript -file wolfram/run_all.wls
+  python3 verification/python_crosscheck.py
+  latexmk -pdf main_report.tex
+  sha256sum -c certificates/hashes.sha256
+
+Remarque: `wolframscript` n'était pas installé dans le conteneur local de mise en paquet; les scripts ont été exécutés via le noyau Wolfram connecté, et la contre-vérification Python a été exécutée localement.

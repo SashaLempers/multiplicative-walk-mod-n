@@ -1,0 +1,66 @@
+{
+  "certificate_policy": "Scientific values only; telemetry, wall-clock time, runtime versions and machine-absolute paths are excluded.",
+  "distribution": {
+    "failures": [],
+    "n_limit": 30,
+    "ok": true,
+    "time_limit": 8
+  },
+  "exact_arithmetic": true,
+  "expectation": {
+    "failures": [],
+    "limit": 500,
+    "ok": true
+  },
+  "integrality": {
+    "compile_command": [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "verification/integrality_scan.cpp",
+      "-lgmpxx",
+      "-lgmp",
+      "-o",
+      "${TMPDIR}/integrality_scan"
+    ],
+    "engine": "C++17 / GMP mpq_class",
+    "exact_arithmetic": true,
+    "examples": {
+      "12": "33/8",
+      "36": "45/8",
+      "360": "9510202813/1239682752",
+      "6": "7/2",
+      "72": "391/64"
+    },
+    "integer_count": 78734,
+    "integer_count_equals_prime_power_count": true,
+    "limit": 1000000,
+    "non_prime_power_integer_values": [],
+    "prime_power_count": 78734,
+    "working_directory": "repository-root"
+  },
+  "jordan": {
+    "failures": [],
+    "limit": 120,
+    "ok": true
+  },
+  "prime_power_negative_binomial": {
+    "failures": [],
+    "ok": true
+  },
+  "semiprime_formula": {
+    "cases": 6960,
+    "failures": [],
+    "ok": true
+  },
+  "smaller_square_formula_and_nonintegrality": {
+    "cases": 37920,
+    "failures": [],
+    "ok": true
+  },
+  "two_prime_formula_and_congruence": {
+    "cases": 3300,
+    "failures": [],
+    "ok": true
+  }
+}

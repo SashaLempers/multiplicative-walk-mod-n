@@ -1,0 +1,146 @@
+[
+  {
+    "bytes": 29901,
+    "path": "PROJECT_SPEC.md"
+  },
+  {
+    "bytes": 2511,
+    "path": "README.md"
+  },
+  {
+    "bytes": 1593,
+    "path": "certificates/exact_results.txt"
+  },
+  {
+    "bytes": 458,
+    "path": "certificates/modular_checks.txt"
+  },
+  {
+    "bytes": 2858,
+    "path": "certificates/pdf_inspection.txt"
+  },
+  {
+    "bytes": 129,
+    "path": "certificates/python_crosscheck.txt"
+  },
+  {
+    "bytes": 1199,
+    "path": "certificates/reproduction_log.txt"
+  },
+  {
+    "bytes": 718,
+    "path": "data/counterexamples/carmichael_up_to_100000.csv"
+  },
+  {
+    "bytes": 219,
+    "path": "data/counterexamples/first_scalar_frobenius_false_positives.csv"
+  },
+  {
+    "bytes": 1339,
+    "path": "data/processed/candidate_scores.csv"
+  },
+  {
+    "bytes": 6658,
+    "path": "data/raw/adversarial_cases.csv"
+  },
+  {
+    "bytes": 4859,
+    "path": "data/raw/binomial_gcd_summary.csv"
+  },
+  {
+    "bytes": 9930,
+    "path": "data/raw/idempotent_summary.csv"
+  },
+  {
+    "bytes": 11983,
+    "path": "data/raw/k_operator_summary.csv"
+  },
+  {
+    "bytes": 1774,
+    "path": "data/raw/random_validation_seed_20260716.csv"
+  },
+  {
+    "bytes": 3450,
+    "path": "data/raw/unitary_cayley_summary.csv"
+  },
+  {
+    "bytes": 4534,
+    "path": "literature/bibliography.bib"
+  },
+  {
+    "bytes": 5598,
+    "path": "literature/literature_map.md"
+  },
+  {
+    "bytes": 375137,
+    "path": "main_report.pdf"
+  },
+  {
+    "bytes": 26375,
+    "path": "main_report.tex"
+  },
+  {
+    "bytes": 15095,
+    "path": "results/candidate_formulas.md"
+  },
+  {
+    "bytes": 925,
+    "path": "results/open_problems.md"
+  },
+  {
+    "bytes": 1365,
+    "path": "results/rejected_formulas.md"
+  },
+  {
+    "bytes": 1424,
+    "path": "results/strongest_result.md"
+  },
+  {
+    "bytes": 2306,
+    "path": "theory/conjectures.tex"
+  },
+  {
+    "bytes": 1935,
+    "path": "theory/definitions.tex"
+  },
+  {
+    "bytes": 1521,
+    "path": "theory/failed_proofs.md"
+  },
+  {
+    "bytes": 2276,
+    "path": "theory/lemmas.tex"
+  },
+  {
+    "bytes": 4181,
+    "path": "theory/proofs.tex"
+  },
+  {
+    "bytes": 1375,
+    "path": "verification/python_crosscheck.py"
+  },
+  {
+    "bytes": 1859,
+    "path": "wolfram/01_generate_data.wl"
+  },
+  {
+    "bytes": 959,
+    "path": "wolfram/02_search_patterns.wl"
+  },
+  {
+    "bytes": 662,
+    "path": "wolfram/03_test_candidates.wl"
+  },
+  {
+    "bytes": 1005,
+    "path": "wolfram/04_counterexample_search.wl"
+  },
+  {
+    "bytes": 989,
+    "path": "wolfram/05_certification.wl"
+  },
+  {
+    "bytes": 365,
+    "path": "wolfram/run_all.wls"
+  }
+]

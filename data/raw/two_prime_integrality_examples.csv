@@ -1,0 +1,7 @@
+p,q,alpha,beta,D,C_alpha_beta,expectation,D_power_times_expectation,congruence_residue,separation_condition
+2,3,2,2,4,2,45/8,360,0,False
+2,7,2,5,8,5,253983/8192,8127456,0,False
+3,5,2,3,7,3,32401/2401,32401,0,False
+5,11,2,4,15,4,50063/1215,31289375,0,False
+3,13,3,2,15,3,143479/5625,1291311,0,False
+5,29,3,3,33,6,1110695515/13045131,3332086545,0,False

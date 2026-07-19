@@ -1,0 +1,78 @@
+\section{Résultat principal et preuves}\label{sec:proofs}
+
+\begin{theorem}[Forme entière et forme de Smith de $K_n$]\label{thm:smith}
+\textbf{[THÉORÈME PROUVÉ]} Pour tout $n\ge2$, la matrice $K_n$ est équivalente sur $\mathbb Z$ à
+\[
+\operatorname{diag}(d:d\mid n)\oplus 0_{n-\tau(n)}.
+\]
+En particulier, $\operatorname{rang}_{\mathbb Q}K_n=\tau(n)$. Si
+$n=\prod_{i=1}^r p_i^{a_i}$ et $t=\tau(n)$, les invariants de Smith non nuls, rangés de sorte que $s_1\mid\cdots\mid s_t$, sont
+\[
+ s_k(n)=\prod_{i=1}^r p_i^{\left\lfloor\frac{(k-1)(a_i+1)}{t}\right\rfloor},
+ \qquad 1\le k\le t.
+\]
+\end{theorem}
+\begin{proof}
+Par le lemme~\ref{lem:factor}, $K_n=RDH$ et il existe $P,Q$ unimodulaires tels que
+\[
+P K_n Q=
+\begin{pmatrix}I_t\\0\end{pmatrix}
+D
+\begin{pmatrix}I_t&0\end{pmatrix}
+=D\oplus0_{n-t}.
+\]
+La forme normale de Smith est invariante par équivalence unimodulaire. Pour obtenir la formule explicite, fixons $p_i^{a_i}\Vert n$. Parmi les $t$ diviseurs de $n$, chaque valuation $0,1,\ldots,a_i$ apparaît exactement $t/(a_i+1)$ fois. Localement en $p_i$, les valuations des invariants de Smith d'une matrice diagonale sont ces valuations rangées par ordre croissant. À la position $k$, elle vaut donc
+$\lfloor (k-1)(a_i+1)/t\rfloor$. Le produit sur les premiers donne $s_k(n)$.
+\end{proof}
+
+\begin{theorem}[Polynôme caractéristique]\label{thm:charpoly}
+\textbf{[THÉORÈME PROUVÉ]} Pour tout $n\ge2$,
+\[
+\chi_{K_n}(X)=X^{n-\tau(n)}\prod_{d\mid n}\bigl(X-d\varphi(n/d)\bigr).
+\]
+Par conséquent, pour tout entier $m\ge1$,
+\[
+\operatorname{tr}(K_n^m)=\sum_{d\mid n}\bigl(d\varphi(n/d)\bigr)^m.
+\]
+\end{theorem}
+\begin{proof}
+L'identité de Sylvester $\det(I+AB)=\det(I+BA)$, appliquée sur le corps $\mathbb Q(X)$ à $K_n=RDH$, donne
+\[
+\det(XI_n-RDH)=X^{n-t}\det(XI_t-DHR).
+\]
+Le lemme~\ref{lem:compression} montre que $DHR$ est triangulaire supérieure, de diagonale $d\varphi(n/d)$. La formule du déterminant suit. L'identité de trace est la somme des puissances des valeurs propres avec multiplicité algébrique; elle reste vraie sans hypothèse de diagonalisabilité.
+\end{proof}
+
+\begin{corollary}[Caractérisation spectrale de la primalité]\label{cor:prime}
+\textbf{[THÉORÈME PROUVÉ]} Pour $n\ge2$, les assertions suivantes sont équivalentes :
+\begin{enumerate}[label=(\roman*)]
+\item $n$ est premier;
+\item $\operatorname{rang}K_n=2$;
+\item les invariants de Smith non nuls de $K_n$ sont exactement $(1,n)$;
+\item $\chi_{K_n}(X)=X^{n-2}(X-n)(X-(n-1))$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Le théorème~\ref{thm:smith} donne le rang $\tau(n)$. Or $\tau(n)=2$ si et seulement si $n$ est premier. Les autres formulations découlent des théorèmes~\ref{thm:smith} et~\ref{thm:charpoly}.
+\end{proof}
+
+\begin{corollary}[Produit chinois]\label{cor:crt}
+\textbf{[LEMME PROUVÉ]} Si $\gcd(m,n)=1$, alors $K_{mn}$ est semblable par permutation à $K_m\otimes K_n$.
+\end{corollary}
+\begin{proof}
+L'isomorphisme chinois $R_{mn}\simeq R_m\times R_n$ identifie la multiplication par $a$ au produit tensoriel des multiplications par ses deux composantes. En sommant sur tous les couples, on obtient $K_m\otimes K_n$, à un réordonnement des bases près.
+\end{proof}
+
+\begin{proposition}[Obstruction absolue aux échantillons scalaires de Frobenius]\label{prop:carmichael}
+\textbf{[LEMME PROUVÉ]} Soit $S_n$ un ensemble arbitraire de résidus. Tout test qui accepte $n$ dès que
+\[
+(t+1)^n\equiv t^n+1\pmod n\qquad(t\in S_n)
+\]
+accepte chaque nombre de Carmichael. Il existe donc une infinité de faux positifs composés, même si $S_n=R_n$.
+\end{proposition}
+\begin{proof}
+Pour un nombre de Carmichael $n$, on a $u^n\equiv u\pmod n$ pour tout entier $u$. Ainsi $(t+1)^n-t^n-1\equiv(t+1)-t-1\equiv0\pmod n$ pour tout $t$. L'infinitude des nombres de Carmichael est un théorème d'Alford, Granville et Pomerance~\cite{AGP1994}.
+\end{proof}
+
+\paragraph{Statut de nouveauté.}
+La preuve et les énoncés ci-dessus sont complets. En revanche, l'antériorité exacte de la formulation ``opérateur moyen + forme de Smith + polynôme caractéristique'' n'a pas été exclue. Le statut bibliographique correct est donc \textbf{[NOUVEAUTÉ NON VÉRIFIÉE]}.

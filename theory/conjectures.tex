@@ -1,0 +1,26 @@
+\section{Conjectures et questions précises}\label{sec:conj}
+
+Le résultat principal étant démontré, les énoncés ci-dessous ne sont pas nécessaires à sa validité.
+
+\begin{conjecture}[Rigidité des opérateurs pondérés]\label{conj:weighted}
+\textbf{[CONJECTURE; NOUVEAUTÉ NON VÉRIFIÉE]} Soit $w:\mathbb N\to\mathbb Q$ une fonction non constante et
+\[
+K_{n,w}=\sum_{a\in R_n}w(\gcd(a,n))T_a.
+\]
+Pour toute fonction $w$ dont les valeurs $w(p^j)$ sont algébriquement indépendantes au sens formel, la classe de similarité rationnelle de $K_{n,w}$ détermine le multiensemble des exposants dans la factorisation de $n$.
+\end{conjecture}
+La version faible demande seulement que la famille des traces $\operatorname{tr}(K_{n,w}^m)$, pour un nombre fini de poids et de moments explicitement borné en fonction de $\log n$, détermine ces exposants. Aucun intervalle de test suffisant n'est revendiqué ici; il s'agit d'un programme formel, pas d'une observation numérique établie.
+
+\begin{conjecture}[Seuil scalaire impossible sans structure d'extension]\label{conj:scalar}
+\textbf{[CONJECTURE; formulation de non-existence]} Toute famille de critères de primalité construite uniquement à partir d'un nombre polynomial en $\log n$ d'égalités de valeurs $f_n(t)\equiv0\pmod n$, où $f_n(X)$ est une combinaison entière de $X^n-X$ et où les points $t$ sont choisis sans passer à une extension d'anneau, possède une infinité de faux positifs composés.
+\end{conjecture}
+La proposition~\ref{prop:carmichael} prouve ce résultat pour la sous-famille $f_n(X)=(X+1)^n-X^n-1$, même avec tous les points scalaires. Une version forte devrait formaliser précisément la classe admissible de combinaisons.
+
+\begin{remark}[Statut de la forme de Jordan]
+\textbf{[THÉORÈME AFFIRMÉ ET VISIBLE DANS LE PDF HISTORIQUE; SOURCES TEX EXACTES MANQUANTES]}
+La seconde campagne présente une forme de Jordan complète comme démontrée. Les fichiers
+\texttt{theory/jordan\_form.tex} et \texttt{theory/absorption\_distribution.tex}, appelés par
+\texttt{main\_report.tex}, ne sont toutefois présents dans aucune archive inspectée. La release corrective
+ne reconstruit pas silencieusement ces sources depuis le PDF : elle conserve le résultat au statut
+\emph{preuve lisible dans l'artefact historique, reproduction source incomplète}.
+\end{remark}

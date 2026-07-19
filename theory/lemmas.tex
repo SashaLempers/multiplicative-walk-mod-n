@@ -1,0 +1,37 @@
+\section{Lemmes structurels}\label{sec:lemmas}
+
+\begin{lemma}[Nombre de solutions]\label{lem:solutions}
+\textbf{[LEMME PROUVÉ]} Pour $b,c\in R_n$, si $d=\gcd(b,n)$, alors
+\[
+\#\{a\in R_n:ab\equiv c\pmod n\}=d\,\mathbf 1_{d\mid c}.
+\]
+\end{lemma}
+\begin{proof}
+Écrivons $b=db'$, $n=dn'$ avec $\gcd(b',n')=1$. La congruence $ab\equiv c\pmod n$ n'a de solution que si $d\mid c$. Si $c=dc'$, elle équivaut à $ab'\equiv c'\pmod{n'}$, qui possède une unique classe solution modulo $n'$. Cette classe a exactement $d$ relèvements modulo $n$.
+\end{proof}
+
+\begin{lemma}[Factorisation par le poset des diviseurs]\label{lem:factor}
+\textbf{[LEMME PROUVÉ]} On a l'identité entière
+\[
+K_n=R D H.
+\]
+Les matrices $R$ et $H$ sont scindées sur $\mathbb Z$ : il existe des matrices unimodulaires $P,Q\in\mathrm{GL}_n(\mathbb Z)$ telles que
+\[
+P R=\begin{pmatrix}I_{\tau(n)}\\0\end{pmatrix},\qquad
+H Q=\begin{pmatrix}I_{\tau(n)}&0\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+La première identité découle du lemme~\ref{lem:solutions}. Les colonnes de $R$ sont les indicatrices disjointes des classes de même pgcd. En choisissant un représentant de chaque classe, puis en soustrayant sa ligne aux autres lignes de la classe, on obtient la forme scindée par opérations élémentaires entières. Pour $H$, sélectionnons les colonnes indexées par les résidus égaux aux diviseurs de $n$ (avec $0$ pour $n$). La sous-matrice obtenue est la matrice zêta $(\mathbf1_{d\mid e})_{d,e\mid n}$ du poset des diviseurs. Dans un ordre compatible avec la divisibilité, elle est triangulaire supérieure à diagonale $1$, donc unimodulaire. Des opérations de colonnes entières donnent la forme annoncée.
+\end{proof}
+
+\begin{lemma}[Compression spectrale]\label{lem:compression}
+\textbf{[LEMME PROUVÉ]} La matrice carrée $B_n=DHR$ indexée par les diviseurs vérifie
+\[
+(B_n)_{d,e}=d\,\varphi(n/e)\,\mathbf1_{d\mid e}.
+\]
+Elle est triangulaire supérieure dans tout ordre linéaire compatible avec la divisibilité.
+\end{lemma}
+\begin{proof}
+Pour des diviseurs $d,e$, l'entrée $(HR)_{d,e}$ compte les résidus $c$ tels que $d\mid c$ et $\gcd(c,n)=e$. Il n'en existe que si $d\mid e$; dans ce cas leur nombre est $\varphi(n/e)$, y compris $e=n$ où le seul résidu est $0$.
+\end{proof}

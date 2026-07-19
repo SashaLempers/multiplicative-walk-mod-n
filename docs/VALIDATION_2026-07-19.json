@@ -1,0 +1,39 @@
+{
+  "claim_registry": {
+    "claims": 22,
+    "status": "PASS"
+  },
+  "date": "2026-07-19",
+  "full_two_workspace_determinism": {
+    "certificate_sha256": "e70464928fe121484506815ffae6cf16c68b1f4d2d97419d084a699216374352",
+    "status": "PASS"
+  },
+  "python_sympy_crosscheck": {
+    "sha256": "0ff7f6a86bd2b014b87e3ba053af109641dc590e0ecdbaae3967a8e9f413d869",
+    "status": "PASS"
+  },
+  "reduced_two_workspace_determinism": {
+    "certificate_sha256": "d206c4ff745a84a2e47d78157c3d1c156a0719eef705d52b542f809e70f3e3c3",
+    "status": "PASS"
+  },
+  "schema": "multiplicative_walk.release_validation.v0.1",
+  "second_campaign_full": {
+    "absolute_paths_in_certificate": false,
+    "certificate_sha256": "e70464928fe121484506815ffae6cf16c68b1f4d2d97419d084a699216374352",
+    "elapsed_in_certificate": false,
+    "integer_count": 78734,
+    "integrality_limit": 1000000,
+    "prime_power_count": 78734,
+    "runtime_versions_in_certificate": false,
+    "status": "PASS"
+  },
+  "source_gap": {
+    "missing": [
+      "theory/jordan_form.tex",
+      "theory/absorption_distribution.tex"
+    ],
+    "status": "BLOCKING_SOURCE_GAP"
+  },
+  "status": "PASS_FOR_EXECUTED_CHECKS",
+  "wolfram": "NOT_EXECUTED_IN_LOCAL_BUILDER"
+}

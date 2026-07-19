@@ -1,0 +1,204 @@
+{
+  "count": 22,
+  "results": [
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "known_definition",
+      "proof_status": "theoretical_definition",
+      "result_id": "PRIME-SCI-001",
+      "status": "theoretical_definition",
+      "title": "La matrice K_n compte les solutions ab=c modulo n et décrit, à facteur n près, la marche multiplicative uniforme."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "textual_proof_pdf_visible",
+      "result_id": "PRIME-SCI-002",
+      "status": "textual_proof_pdf_visible",
+      "title": "Les lignes de K_n se regroupent selon gcd(b,n), donnant une compression par les diviseurs."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "textual_proof_plus_finite_check",
+      "result_id": "PRIME-SCI-003",
+      "status": "textual_proof_plus_finite_check",
+      "title": "rank(K_n)=tau(n)."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "textual_proof_plus_finite_check",
+      "result_id": "PRIME-SCI-004",
+      "status": "textual_proof_plus_finite_check",
+      "title": "La forme normale de Smith non nulle suit la formule factorisée enregistrée dans le manuscrit."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "known_Ayyer_Steinberg",
+      "proof_status": "literature_classification_plus_finite_check",
+      "result_id": "PRIME-SCI-005",
+      "status": "literature_classification_plus_finite_check",
+      "title": "Le polynôme caractéristique et le spectre sont une spécialisation d’Ayyer–Steinberg."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-006",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "Description des blocs de Jordan pour les puissances premières."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-007",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "Forme de Jordan générale par produits tensoriels et coefficients c_{S,j}."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-008",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "K_n est diagonalisable si et seulement si n est sans facteur carré."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-009",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "La taille maximale d’un bloc non nul vaut 1+Omega(n)-omega(n)."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-010",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "La loi d’absorption se factorise par les valuations p-adiques."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-011",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "Pour p^a, le temps d’absorption suit la loi binomiale négative décalée affichée."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-012",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "La fonction génératrice de la queue a le dénominateur réduit indiqué."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-013",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "La récurrence minimale a l’ordre 2^omega(n)-1+2^(omega(n)-1)(Omega(n)-omega(n))."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "not_an_efficient_primality_algorithm",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-014",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "Cet ordre vaut 1 si et seulement si n est premier."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-015",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "La seconde valeur propre normalisée dépend du plus grand facteur premier comme indiqué."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-016",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "Formule exacte de E[T_{p^alpha q}]."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-017",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "E[T_{p^alpha q}] n’est jamais entière."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-018",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "Congruence bivariée pour D^m E[T_{p^alpha q^beta}]."
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "Finite checks do not prove the general theorem; claims 006–019 lack the exact included TeX proof sources.",
+      "novelty_status": "novelty_not_audited",
+      "proof_status": "pdf_visible_exact_tex_missing",
+      "result_id": "PRIME-SCI-019",
+      "status": "pdf_visible_exact_tex_missing",
+      "title": "Non-intégralité de la famille p^2 q^beta avec p<q."
+    },
+    {
+      "evidence_path": "certificates/second_campaign_python_crosscheck.json",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "conjecture_open",
+      "proof_status": "exact_finite_computation",
+      "result_id": "PRIME-SCI-020",
+      "status": "exact_finite_computation",
+      "title": "Jusqu’à 10^6, les espérances entières observées correspondent exactement aux puissances premières; le cas général reste "
+    },
+    {
+      "evidence_path": "results/strongest_result.md",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "scope_limited",
+      "proof_status": "textual_proof_plus_counterexamples",
+      "result_id": "PRIME-SCI-021",
+      "status": "textual_proof_plus_counterexamples",
+      "title": "Les tests scalaires Frobenius/Carmichael étudiés ont des faux positifs et ne fournissent pas un critère miracle."
+    },
+    {
+      "evidence_path": "00_START_HERE/NONCLAIMS.md",
+      "limitations": "See evidence and scope.",
+      "novelty_status": "not_a_novelty_claim",
+      "proof_status": "scope_statement",
+      "result_id": "PRIME-SCI-022",
+      "status": "scope_statement",
+      "title": "Le projet ne fournit ni générateur efficace de tous les nombres premiers ni factorisation efficace; les formules fermées"
+    }
+  ],
+  "schema": "prime.results_catalog.v0.1"
+}
